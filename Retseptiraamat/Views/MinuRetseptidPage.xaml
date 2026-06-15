@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Retseptiraamat.Views.MinuRetseptidPage">
+
+    <ListView x:Name="listView" IsGroupingEnabled="True">
+
+        <ListView.GroupHeaderTemplate>
+            <DataTemplate>
+                <ViewCell>
+                    <Label
+                        Text="{Binding Title}"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        BackgroundColor="LightGray"
+                        Padding="10"/>
+                </ViewCell>
+            </DataTemplate>
+        </ListView.GroupHeaderTemplate>
+
+        <ListView.ItemTemplate>
+            <DataTemplate>
+                <ViewCell>
+
+                    <ViewCell.ContextActions>
+                        <MenuItem 
+                            Text="Delete"
+                            IsDestructive="True"
+                            Clicked="OnDeleteClicked"/>
+                    </ViewCell.ContextActions>
+
+                    <Grid>
+
+                        <Image 
+                            Source="{Binding ImageUrl}"
+                            WidthRequest="70"
+                            HeightRequest="70"
+                            Aspect="AspectFill"/>
+
+                        <Label 
+                            Grid.Column="1"
+                            Text="{Binding Name}"
+                            VerticalOptions="Center"
+                            FontSize="16"
+                            FontAttributes="Bold"/>
+
+                    </Grid>
+                    
+                </ViewCell>
+            </DataTemplate>
+        </ListView.ItemTemplate>
+        
+    </ListView>
+
+</ContentPage>
